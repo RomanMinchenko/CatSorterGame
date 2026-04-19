@@ -12,6 +12,6 @@ export class Button extends FancyButton {
   }
 
   private onButtonPointerDown() {
-    animate(this, { scale: [1, 0.9, 1] }, { duration: 0.2, ease: "backOut" })
+    animate(this, { scale: [1, 0.9, 1] }, { duration: 0.2, ease: "backOut" });
   }
 }

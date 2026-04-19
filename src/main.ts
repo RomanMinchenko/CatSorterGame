@@ -3,7 +3,6 @@ import { setEngine } from "./app/getEngine";
 import { LoadScreen } from "./app/screens/load/LoadScreen";
 import { MainScreen } from "./app/screens/main/MainScreen";
 import { CreationEngine } from "./engine/engine";
-import "@pixi/sound";
 
 const engine = new CreationEngine();
 setEngine(engine);

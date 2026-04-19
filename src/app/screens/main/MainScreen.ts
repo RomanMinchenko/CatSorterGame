@@ -20,7 +20,6 @@ export class MainScreen extends Container {
   private ctaText!: Sprite;
   private gameField!: GameField;
   private cooldownManager!: CooldownManager;
-  private paused = false;
 
   constructor() {
     super();
@@ -36,22 +35,16 @@ export class MainScreen extends Container {
   }
 
   public update(_time: Ticker) {
-    if (this.paused) return;
-
     this.cooldownManager.update(_time.deltaMS);
   }
 
   public async pause() {
     this.interactiveChildren = false;
-    this.paused = true;
   }
 
   public async resume() {
     this.interactiveChildren = true;
-    this.paused = false;
   }
-
-  public reset() { }
 
   public resize(width: number, height: number) {
     const ratio = width / height;
@@ -100,12 +93,6 @@ export class MainScreen extends Container {
     }
 
     await finalPromise;
-  }
-
-  public async hide() { }
-
-  public blur() {
-    // 
   }
 
   private createBg() {
