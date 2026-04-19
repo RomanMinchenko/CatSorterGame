@@ -1,4 +1,5 @@
 export const GAME_CONFIG = {
+  ctaUrl: "https://example.com",
   gameField: {
     shelves: {
       order: [
