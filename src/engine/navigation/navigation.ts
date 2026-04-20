@@ -1,5 +1,7 @@
 import type { Ticker } from "pixi.js";
 import { Assets, BigPool, Container } from "pixi.js";
+import { reportInlineBundleDebug } from "../../app/utils/inlineDebug";
+import { hydrateInlineSpritesheets } from "../../app/utils/inlineSpritesheetFix";
 
 import type { CreationEngine } from "../engine";
 
@@ -18,7 +20,7 @@ interface AppScreen extends Container {
 }
 
 interface AppScreenConstructor {
-  new (): AppScreen;
+  new(): AppScreen;
   assetBundles?: string[];
 }
 
@@ -92,11 +94,17 @@ export class Navigation {
     }
 
     if (ctor.assetBundles) {
-      await Assets.loadBundle(ctor.assetBundles, (progress) => {
-        if (this.currentScreen?.onLoad) {
-          this.currentScreen.onLoad(progress * 100);
-        }
-      });
+      const loadedAssets = await Assets.loadBundle(
+        ctor.assetBundles,
+        (progress) => {
+          if (this.currentScreen?.onLoad) {
+            this.currentScreen.onLoad(progress * 100);
+          }
+        },
+      );
+
+      await hydrateInlineSpritesheets(loadedAssets);
+      reportInlineBundleDebug(ctor.assetBundles, loadedAssets);
     }
 
     if (this.currentScreen?.onLoad) {

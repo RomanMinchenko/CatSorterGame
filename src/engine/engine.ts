@@ -26,7 +26,7 @@ export class CreationEngine extends Application {
     document.getElementById("pixi-container")!.appendChild(this.canvas);
     document.addEventListener("visibilitychange", this.visibilityChange);
 
-    await Assets.init({ manifest, basePath: "assets" });
+    await Assets.init({ manifest, basePath: INLINE_BUILD ? "" : "assets" });
     await Assets.loadBundle("preload");
 
     const allBundles = manifest.bundles.map((item) => item.name);

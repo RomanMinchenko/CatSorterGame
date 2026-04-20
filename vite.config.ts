@@ -11,5 +11,6 @@ export default defineConfig({
   },
   define: {
     APP_VERSION: JSON.stringify(process.env.npm_package_version),
+    INLINE_BUILD: JSON.stringify(false),
   },
 });
